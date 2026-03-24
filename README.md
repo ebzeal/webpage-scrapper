@@ -57,62 +57,40 @@ The notebook’s system prompt restricts extraction to software engineering, sof
 - Output length limits and chunk cap mean very large pages are only **partially** represented in the text passed to the model.
 - Model behavior (models named in the notebook such as `gpt-4.1-mini`) depends on OpenAI’s API and your account; adjust model IDs and prompts in the notebook as needed.
 
-## Sample Response
+## Sample scraped text (illustrative)
 
-Job Bank
-nail care technician
-March 23, 2026
-Forever Nail & Spa Ltd
-Location
-Calgary (AB)
-Salary
-						$21.75 to $23.00 hourly (to be negotiated)
-Job Bank
-Job number:
-3535215
-nail care technician - Save to favourites
-Your favourites
-To add a job posting to your favourites, you need a Job Bank account. Sign in or sign up now!
-Sign in
-Sign up for a Plus account
-New
-On site
-Direct Apply
-Posted on Job Bank
-This job was posted directly by the employer on Job Bank.
-Job Bank
-accounting bookkeeper
-March 23, 2026
-BRILLIANT TRAVEL AGENCY, INC.
-Location
-Montréal (QC)
-Salary
-						$35.00 hourly
-Job Bank
-Job number:
-3535214
-accounting bookkeeper - Save to favourites
-Your favourites
-To add a job posting to your favourites, you need a Job Bank account. Sign in or sign up now!
-Sign in
-Sign up for a Plus account
-New
-On site
-Direct Apply
-Posted on Job Bank
-This job was posted directly by the employer on Job Bank.
-Job Bank
-early childhood educator (ECE) assistant
-March 23, 2026
-Bee Yourself Childcare INC
-Location
-Langley (BC)
-Salary
-						$23.00 hourly
-Job Bank
-Job number:
-3535210
-early childhood educator (ECE) assistant - Save to favou
+Raw output mixes navigation, filters, and listings. The notebook’s LLM step is meant to strip noise and return only software / web development roles (remote-first). Below, the same three Job Bank snippets are shown as structured lists for readability.
 
+### nail care technician
 
+| Field | Value |
+|--------|--------|
+| Company | Forever Nail & Spa Ltd |
+| Location | Calgary (AB) |
+| Salary | $21.75 to $23.00 hourly (to be negotiated) |
+| Posted | March 23, 2026 |
+| Job number | 3535215 |
 
+### accounting bookkeeper
+
+| Field | Value |
+|--------|--------|
+| Company | BRILLIANT TRAVEL AGENCY, INC. |
+| Location | Montréal (QC) |
+| Salary | $35.00 hourly |
+| Posted | March 23, 2026 |
+| Job number | 3535214 |
+
+### early childhood educator (ECE) assistant
+
+| Field | Value |
+|--------|--------|
+| Company | Bee Yourself Childcare INC |
+| Location | Langley (BC) |
+| Salary | $23.00 hourly |
+| Posted | March 23, 2026 |
+| Job number | 3535210 |
+
+## License
+
+Add a license file if you distribute this project.
